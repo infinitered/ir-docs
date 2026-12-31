@@ -14,7 +14,7 @@
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Infinite Red","url":"https://infinite.red","logo":"https://docs.infinite.red/img/logo.svg","sameAs":["https://github.com/infinitered"]}</script><link rel="stylesheet" href="/assets/css/styles.ee7b4b3f.css">
-<script src="/assets/js/runtime~main.c16ce13d.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.cd925edc.js" defer="defer"></script>
 <script src="/assets/js/main.e8a2d819.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -48,7 +48,7 @@
 <p><code>nx</code> has this concept of <a href="https://nx.dev/core-features/run-tasks#run-tasks" target="_blank" rel="noopener noreferrer">tasks</a>, which are like npm scripts defined in a <code>project.json</code> file.</p>
 <p>To be consistent in the <code>jscutlery/semver</code> docs, we have defined semantic release target task in the <code>project.json</code> file as <code>version</code>.</p>
 <p>This can be run with <code>npx nx run &lt;project&gt;:version</code> (e.g. <code>npx nx run reactotron-app:version</code>).</p>
-<p>However, normally this will be run using <code>npx nx affected --target version --parallel=1 --base HEAD~1 --head HEAD</code>. The <a href="https://nx.dev/concepts/affected" target="_blank" rel="noopener noreferrer">affected</a> command from <code>nx</code> will run the <code>version</code> task for the workspaces that have changed between the branches current commit and the last commit.</p>
+<p>However, normally this will be run using <code>yarn release:tags</code>, which runs <code>npx nx run-many --target version --parallel=1</code>. That runs the <code>version</code> task for every workspace, and each one only releases if it has releasable commits since its own last tag. Don&#x27;t limit it to the projects <code>nx affected</code> finds in the last commit, because a push of several commits would skip releases.\n\nThe <code>version</code> target runs a workspace&#x27;s dependencies first (<code>dependsOn</code> in <code>nx.json</code>), so a library never publishes pointing at a dependency&#x27;s previous version.</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="jscutlerysemver"><code>jscutlery/semver</code><a href="#jscutlerysemver" class="hash-link" aria-label="Direct link to jscutlerysemver" title="Direct link to jscutlerysemver">​</a></h2>
 <p>To determine the new version, <code>jscutlery/semver</code> will look at the git tags on the repo, and look for an existing tag <code>&lt;project&gt;@&lt;version&gt;</code> (e.g. <code>reactotron-app@1.0.0</code>). If it finds one, it will increment the version number based on the existing git tags.</p>
 <p>Settings for this plugin are managed using the <code>nx.json</code> and <code>project.json</code> files in a workspace.</p>
