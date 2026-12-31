@@ -14,7 +14,7 @@
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Infinite Red","url":"https://infinite.red","logo":"https://docs.infinite.red/img/logo.svg","sameAs":["https://github.com/infinitered"]}</script><link rel="stylesheet" href="/assets/css/styles.ee7b4b3f.css">
-<script src="/assets/js/runtime~main.793157c3.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.3824b882.js" defer="defer"></script>
 <script src="/assets/js/main.e8a2d819.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -63,7 +63,9 @@
 <li><strong>String values</strong> matching common token formats — Bearer tokens, JWTs (<code>eyJ...</code>), OpenAI keys (<code>sk-...</code>), Anthropic keys (<code>sk-ant-...</code>), GitHub PATs/OAuth/user-to-server tokens (<code>ghp_/ghs_/gho_/ghu_/ghr_...</code>), Slack tokens (<code>xoxb-...</code>), AWS access key IDs (<code>AKIA...</code>), Google API keys (<code>AIza...</code>), Stripe keys (<code>sk_live_/pk_test_/...</code>), and PEM-encoded private key blocks</li>
 <li><strong>URL query and fragment parameters</strong> whose names match any sensitive key (e.g. <code>?api_key=abc</code> becomes <code>?api_key=[REDACTED]</code>, and <code>#access_token=abc</code> becomes <code>#access_token=[REDACTED]</code>). Percent-encoded names such as <code>access%5Ftoken</code> match too. The mask runs to the next <code>&amp;</code>, or to the <code>#</code> that ends a query, and continues past a space because a value such as <code>Bearer abc</code> can contain one. After a space, only <code>&amp;</code> ends it, so text after the URL is masked too</li>
 <li><strong>Form-urlencoded bodies</strong> — strings shaped like <code>k=v&amp;k=v</code> (e.g. <code>application/x-www-form-urlencoded</code> request bodies) get the same per-field redaction as URL parameters</li>
-<li><strong>JSON strings</strong> — key-name rules and state path patterns apply from the top level of the parsed JSON. A JSON string over 1,000,000 characters is too large to check, so all of it becomes <code>[REDACTED]</code></li>
+<li><strong>JSON strings</strong> — key-name rules and state path patterns apply from the top level of the parsed JSON. Secrets in the object keys are masked too</li>
+<li><strong>JSON that can&#x27;t be checked</strong> — while any key or state path rule applies, all of a string becomes <code>[REDACTED]</code> if it starts like JSON but can&#x27;t be parsed (for example, it is truncated or has text after it), is over 1,000,000 characters, or is JSON nested inside JSON strings more than 5 layers deep. This applies to any string, including log messages and request bodies</li>
+<li><strong>MMKV writes</strong> — events from <code>reactotron-react-native-mmkv</code> are matched by storage key. If the key contains a sensitive key name (case-insensitive, so <code>authToken</code> matches <code>token</code>), the value is masked in both the event and its preview. A preview in an unrecognised format is masked, and so are the value and preview of an MMKV event without a string key</li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="configuring-redaction-in-reactotron">Configuring redaction in Reactotron<a href="#configuring-redaction-in-reactotron" class="hash-link" aria-label="Direct link to Configuring redaction in Reactotron" title="Direct link to Configuring redaction in Reactotron">​</a></h3>
 <p>Click the gear icon next to the MCP button to open the redaction settings modal. From there you can:</p>
